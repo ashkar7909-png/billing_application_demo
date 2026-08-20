@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Eaze - {% block title %}New Invoice{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container{% if request.resolver_match.url_name == 'owner_dashboard' %} owner-dashboard-view{% endif %}" id="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </div>
+                <div class="logo-text">
+                    <h2>Shop Eaze</h2>
+                    <p>BUSINESS SOLUTIONS</p>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <!-- Shop Owner -->
+                    <li class="nav-item" style="margin-bottom: 4px;">
+                        <a href="{% url 'owner_dashboard' %}" class="nav-item-header" style="text-decoration: none; color: inherit;">
+                            <div class="nav-item-content">
+                                <span class="nav-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                                </span>
+                                Owner Dashboard
+                            </div>
+                        </a>
+                    </li>
+                    {% if request.resolver_match.url_name == 'owner_dashboard' %}
+                    <li class="nav-item" style="margin-bottom: 4px;">
+                        <a href="{% url 'pos_view' %}" class="nav-item-header" style="text-decoration: none; color: inherit;">
+                            <div class="nav-item-content"><span class="nav-icon">+</span>New Invoice</div>
+                        </a>
+                    </li>
+                    {% if shop %}
+                    <li class="nav-item" style="margin-bottom: 4px;">
+                        <a href="{% url 'add_store_item' %}" class="nav-item-header" style="text-decoration: none; color: inherit;">
+                            <div class="nav-item-content"><span class="nav-icon">+</span>Add Product</div>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% endif %}
+                    
+                    <!-- Sales -->
+                    <li class="nav-group open">
+                        <div class="nav-item-header open">
+                            <div class="nav-item-content">
+                                <span class="nav-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                                </span>
+                                Sales
+                            </div>
+                            <span class="chevron">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </div>
+                        <ul class="submenu">
+                            <li><a href="{% url 'pos_view' %}" class="submenu-item active">New Invoice</a></li>
+                            <li><a href="#" class="submenu-item">Invoices</a></li>
+                            <li><a href="#" class="submenu-item">Sales Returns</a></li>
+                            <li><a href="#" class="submenu-item">Held Invoices</a></li>
+                        </ul>
+                    </li>
+                    <!-- Purchases -->
+                    <li class="nav-group">
+                        <div class="nav-item-header">
+                            <div class="nav-item-content">
+                                <span class="nav-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                </span>
+                                Purchases
+                            </div>
+                            <span class="chevron">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </div>
+                        <ul class="submenu">
+                            <li><a href="#" class="submenu-item">New Purchase</a></li>
+                            <li><a href="#" class="submenu-item">Purchase Orders</a></li>
+                            <li><a href="#" class="submenu-item">Purchase Returns</a></li>
+                        </ul>
+                    </li>
+                    <!-- Products -->
+                    <li class="nav-group">
+                        <div class="nav-item-header">
+                            <div class="nav-item-content">
+                                <span class="nav-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                </span>
+                                Products
+                            </div>
+                            <span class="chevron">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </div>
+                        <ul class="submenu">
+                            <li><a href="#" class="submenu-item">Products</a></li>
+                            <li><a href="#" class="submenu-item">Categories</a></li>
+                            <li><a href="#" class="submenu-item">Stock Adjustment</a></li>
+                            <li><a href="#" class="submenu-item">Low Stock</a></li>
+                        </ul>
+                    </li>
+                    <!-- Customers -->
+                    <li class="nav-group">
+                        <div class="nav-item-header">
+                            <div class="nav-item-content">
+                                <span class="nav-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                </span>
+                                Customers
+                            </div>
+                            <span class="chevron">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </div>
+                        <ul class="submenu">
+                            <li><a href="#" class="submenu-item">All Customers</a></li>
+                            <li><a href="#" class="submenu-item">Customer Groups</a></li>
+                            <li><a href="#" class="submenu-item">Loyalty Points</a></li>
+                            <li><a href="#" class="submenu-item">Outstanding</a></li>
+                        </ul>
+                    </li>
+                    <!-- Suppliers -->
+                    <li class="nav-group">
+                        <div class="nav-item-header">
+                            <div class="nav-item-content">
+                                <span class="nav-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                </span>
+                                Suppliers
+                            </div>
+                            <span class="chevron">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </div>
+                        <ul class="submenu">
+                            <li><a href="#" class="submenu-item">All Suppliers</a></li>
+                            <li><a href="#" class="submenu-item">Supplier Payments</a></li>
+                            <li><a href="#" class="submenu-item">Outstanding</a></li>
+                        </ul>
+                    </li>
+                    <!-- Reports -->
+                    <li class="nav-group">
+                        <div class="nav-item-header">
+                            <div class="nav-item-content">
+                                <span class="nav-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                                </span>
+                                Reports
+                            </div>
+                            <span class="chevron">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </div>
+                        <ul class="submenu">
+                            <li><a href="#" class="submenu-item">Sales Report</a></li>
+                            <li><a href="#" class="submenu-item">Purchase Report</a></li>
+                            <li><a href="#" class="submenu-item">Profit & Loss</a></li>
+                            <li><a href="#" class="submenu-item">Stock Report</a></li>
+                            <li><a href="#" class="submenu-item">GST Report</a></li>
+                        </ul>
+                    </li>
+                    <!-- Accounts -->
+                    <li class="nav-group">
+                        <div class="nav-item-header">
+                            <div class="nav-item-content">
+                                <span class="nav-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                                </span>
+                                Accounts
+                            </div>
+                            <span class="chevron">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </div>
+                        <ul class="submenu">
+                            <li><a href="#" class="submenu-item">Cash & Bank</a></li>
+                            <li><a href="#" class="submenu-item">Receipts</a></li>
+                            <li><a href="#" class="submenu-item">Payments</a></li>
+                            <li><a href="#" class="submenu-item">Ledger</a></li>
+                            <li><a href="#" class="submenu-item">Journal Entry</a></li>
+                        </ul>
+                    </li>
+                    <!-- GST / Tax -->
+                    <li class="nav-group">
+                        <div class="nav-item-header">
+                            <div class="nav-item-content">
+                                <span class="nav-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                                </span>
+                                GST / Tax
+                            </div>
+                            <span class="chevron">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </div>
+                        <ul class="submenu">
+                            <li><a href="#" class="submenu-item">GSTR-1</a></li>
+                            <li><a href="#" class="submenu-item">GSTR-3B</a></li>
+                            <li><a href="#" class="submenu-item">GST Returns</a></li>
+                            <li><a href="#" class="submenu-item">Tax Settings</a></li>
+                            <li><a href="#" class="submenu-item">HSN Summary</a></li>
+                        </ul>
+                    </li>
+                    <!-- E-Commerce -->
+                    <li class="nav-group">
+                        <div class="nav-item-header">
+                            <div class="nav-item-content">
+                                <span class="nav-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                                </span>
+                                E-Commerce
+                            </div>
+                            <span class="chevron">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </div>
+                        <ul class="submenu">
+                            <li><a href="#" class="submenu-item">Online Orders</a></li>
+                            <li><a href="#" class="submenu-item">Channels</a></li>
+                            <li><a href="#" class="submenu-item">Sync Settings</a></li>
+                        </ul>
+                    </li>
+                    <!-- CRM -->
+                    <li class="nav-group">
+                        <div class="nav-item-header">
+                            <div class="nav-item-content">
+                                <span class="nav-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                </span>
+                                CRM
+                            </div>
+                            <span class="chevron">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </div>
+                        <ul class="submenu">
+                            <li><a href="#" class="submenu-item">Contacts</a></li>
+                            <li><a href="#" class="submenu-item">Campaigns</a></li>
+                            <li><a href="#" class="submenu-item">SMS / WhatsApp</a></li>
+                        </ul>
+                    </li>
+                    <!-- User Management -->
+                    <li class="nav-group">
+                        <div class="nav-item-header">
+                            <div class="nav-item-content">
+                                <span class="nav-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                </span>
+                                User Management
+                            </div>
+                            <span class="chevron">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </div>
+                        <ul class="submenu">
+                            <li><a href="#" class="submenu-item">Users</a></li>
+                            <li><a href="#" class="submenu-item">Roles & Permissions</a></li>
+                            <li><a href="#" class="submenu-item">Activity Log</a></li>
+                        </ul>
+                    </li>
+                    <!-- Settings -->
+                    <li class="nav-group">
+                        <div class="nav-item-header">
+                            <div class="nav-item-content">
+                                <span class="nav-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                </span>
+                                Settings
+                            </div>
+                            <span class="chevron">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </div>
+                        <ul class="submenu">
+                            <li><a href="#" class="submenu-item">General</a></li>
+                            <li><a href="#" class="submenu-item">Invoice Settings</a></li>
+                            <li><a href="#" class="submenu-item">Print Templates</a></li>
+                            <li><a href="#" class="submenu-item">Backup & Restore</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="session-info">
+                    <div class="session-label">Current Session</div>
+                    <div class="session-date" id="session-date-display">Loading...</div>
+                    <div class="session-details">
+                        <span>POS-01</span>
+                        <div class="status-indicator">
+                            <span class="status-dot"></span>
+                            Online
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-btn" id="sidebar-toggle-btn">
+                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    {% if user.is_authenticated %}
+                    <div class="shop-selector">
+                        <form id="shop-select-form" method="post" action="{% url 'set_current_shop' %}">{% csrf_token %}
+                            <select id="shop-select" name="shop_id" onchange="document.getElementById('shop-select-form').submit()">
+                                {% for shop in user_shops %}
+                                    <option value="{{ shop.id }}" {% if request.shop and request.shop.id == shop.id %}selected{% endif %}>{{ shop.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </form>
+                    </div>
+                    {% endif %}
+                    <div class="search-bar-container">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" placeholder="Search Items / Customers / Invoices..." class="search-input" id="global-search">
+                        <div class="search-shortcut">Ctrl + K</div>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="btn btn-primary topbar-btn">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        New Invoice
+                    </button>
+                    <div class="notification-icon">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="settings-icon">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar">A</div>
+                        <div class="user-info">
+                            <div class="user-name">Admin</div>
+                            <div class="user-role">Administrator</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="page-content">
+                {% block content %}
+                {% endblock %}
+            </main>
+            
+            <footer class="app-footer">
+                <div class="footer-left">Shop Eaze v7.2.1431 Standard Edition | © 2026 DCS Infoway. All rights reserved.</div>
+                <div class="footer-right">
+                    <span>User: Admin</span>
+                    <span class="divider">|</span>
+                    <span>Session: POS-01</span>
+                    <span class="divider">|</span>
+                    <span style="display: flex; align-items: center; gap: 6px;">Connected <span class="status-dot"></span></span>
+                </div>
+            </footer>
+        </div>
+    </div>
+    {% block scripts %}{% endblock %}
+    <script>
+        const appContainer = document.getElementById('app-container');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const sidebarToggleButton = document.getElementById('sidebar-toggle-btn');
+
+        function toggleSidebar(forceOpen) {
+            const isCollapsed = appContainer.classList.contains('sidebar-collapsed');
+            const shouldCollapse = forceOpen !== undefined ? !forceOpen : !isCollapsed;
+            appContainer.classList.toggle('sidebar-collapsed', shouldCollapse);
+        }
+
+        if (sidebarToggleButton) {
+            sidebarToggleButton.addEventListener('click', () => {
+                toggleSidebar();
+            });
+        }
+
+        // Close sidebar on escape key
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && appContainer && !appContainer.classList.contains('sidebar-collapsed')) {
+                toggleSidebar(false);
+            }
+        });
+
+        // Update session date/time dynamically
+        function updateSessionTime() {
+            const el = document.getElementById('session-date-display');
+            if (!el) return;
+            const now = new Date();
+            const dateOpts = { day: '2-digit', month: 'short', year: 'numeric' };
+            const timeOpts = { hour: '2-digit', minute: '2-digit', hour12: true };
+            el.textContent = now.toLocaleDateString('en-GB', dateOpts) + ' - ' + now.toLocaleTimeString('en-US', timeOpts);
+        }
+        updateSessionTime();
+        setInterval(updateSessionTime, 60000);
+
+        // Global search shortcut Ctrl+K
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                const searchEl = document.getElementById('global-search');
+                if (searchEl) searchEl.focus();
+            }
+        });
+
+        // Toggle nav group expand/collapse via event delegation
+        document.addEventListener('click', function(e) {
+            const headerEl = e.target.closest('.nav-item-header');
+            if (headerEl) {
+                const navGroup = headerEl.closest('.nav-group');
+                if (navGroup) {
+                    navGroup.classList.toggle('open');
+                    headerEl.classList.toggle('open');
+                }
+            }
+        });
+
+        // Handle submenu-item clicks that are placeholders (href="#")
+        document.addEventListener('click', function(e) {
+            const submenu = e.target.closest('.submenu-item');
+            if (!submenu) return;
+
+            const href = submenu.getAttribute('href');
+            // If it's a placeholder, try data-url or reasonable defaults, otherwise notify
+            if (!href || href === '#') {
+                e.preventDefault();
+                const dataUrl = submenu.getAttribute('data-url');
+                if (dataUrl) {
+                    window.location.href = dataUrl;
+                    return;
+                }
+
+                // Auto-map a few common labels to existing views (safe defaults)
+                const text = (submenu.textContent || '').trim().toLowerCase();
+                if (text.includes('invoice')) {
+                    window.location.href = "{% url 'pos_view' %}";
+                    return;
+                }
+                if (text.includes('add') && text.includes('product')) {
+                    window.location.href = "{% url 'add_store_item' %}";
+                    return;
+                }
+
+                // Fallback: inform user the page isn't implemented yet
+                // (You can replace href="#" with a real url tag or add `data-url`.)
+                alert('This page is not implemented yet: ' + submenu.textContent.trim());
+            }
+        });
+    </script>
+</body>
+</html>

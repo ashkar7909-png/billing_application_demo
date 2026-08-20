@@ -1,0 +1,9 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer Login — Shop Eaze</title>
+  <style>body{margin:0;font:16px Arial,sans-serif;background:#f1f5f9;color:#172033}.card{width:min(380px,calc(100% - 40px));margin:12vh auto;background:#fff;padding:32px;border-radius:14px;box-shadow:0 14px 40px #0f172a1c}h1{margin-top:0}label,input,button{display:block;width:100%;box-sizing:border-box}label{margin:16px 0 6px}input{padding:11px;border:1px solid #cbd5e1;border-radius:7px}button{margin-top:22px;padding:12px;border:0;border-radius:7px;background:#2563eb;color:white;font-weight:700}.error{color:#b91c1c}</style>
+</head>
+<body><main class="card"><h1>Developer Dashboard</h1><p>Sign in with a developer administrator account.</p>{% for message in messages %}<p class="error">{{ message }}</p>{% endfor %}<form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}"><label>Username</label><input name="username" required autofocus><label>Password</label><input name="password" type="password" required><button type="submit">Sign in</button></form></main></body>
+</html>

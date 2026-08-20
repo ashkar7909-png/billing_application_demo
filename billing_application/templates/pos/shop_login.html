@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shop Login{% endblock %}
+
+{% block content %}
+<style>
+.login-wrap { display:flex; align-items:center; justify-content:center; min-height:70vh; }
+.login-panel { background: linear-gradient(135deg, #f3e8ff, #f5f0ff 40%, #fff);
+  border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.12); width:420px; padding:26px; }
+.login-panel h1{ font-size:20px; margin:0 0 12px; text-align:center; color:#5b2d8a }
+.field { margin-bottom:12px }
+.field label{ display:block; font-size:12px; color:#444; margin-bottom:6px }
+.field select, .field input[type=text], .field input[type=password], .field input[type=date] {
+  width:100%; padding:10px 12px; border:1px solid #ddd; border-radius:6px; box-sizing:border-box; }
+.actions{ display:flex; gap:8px; justify-content:flex-end; margin-top:14px }
+.btn{ padding:8px 14px; border-radius:6px; border:none; cursor:pointer }
+.btn-primary{ background:#6a3fb5; color:#fff }
+.btn-ghost{ background:#eee }
+.small-row{ display:flex; align-items:center; gap:8px; justify-content:space-between }
+.save-pass{ font-size:13px }
+.company-list{ height:160px; overflow:auto; border:1px solid #eee; background:#fff; padding:8px; border-radius:6px }
+</style>
+
+<div class="login-wrap">
+  <div class="login-panel">
+    <h1>SHOP EAZY — Owner Login</h1>
+    
+    {% if messages %}
+      {% for message in messages %}
+        <div style="background-color: #FEE2E2; color: #991B1B; padding: 10px; border-radius: 6px; margin-bottom: 12px; font-size: 13px;">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post" action="{% url 'shop_login' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="Enter username" required autofocus />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter password" required />
+      </div>
+
+      <div class="small-row">
+        <label class="save-pass"><input type="checkbox" name="remember" /> Remember me</label>
+        <div>
+          <button type="submit" class="btn btn-primary">Login</button>
+          <a href="{% url 'pos_view' %}" class="btn btn-ghost">Cancel</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

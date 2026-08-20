@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Shop Owner Dashboard{% endblock %}
+
+{% block content %}
+<div class="pos-header">
+    <div class="pos-title">
+        <h1>{% if shop %}{{ shop.name|upper }}{% else %}SHOP NAME NOT SET{% endif %}</h1>
+        {% if subscription %}
+        <p style="font-size: 14px; font-weight: 500; color: var(--text-dark); margin-top: 4px;">{{ subscription.plan.get_name_display }} Plan</p>
+        <p style="font-size: 13px; color: var(--text-gray);">Valid until: {{ subscription.expiry_date|date:"d-M-Y" }}</p>
+        {% else %}
+        <p style="font-size: 14px; font-weight: 500; color: var(--text-dark); margin-top: 4px;">No Active Plan</p>
+        {% endif %}
+    </div>
+    {% if shop %}<div class="pos-actions-top">
+        <a href="{% url 'add_store_item' %}" class="btn btn-primary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add New Item
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div style="padding: 12px 16px; margin-bottom: 16px; background-color: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; color: #1E3A8A; font-weight: 500;">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<!-- Top Stats Grid (Products, Stock, Low Stock, Out of Stock) -->
+<section style="margin-bottom: 20px;">
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+        <div class="invoice-form-card" style="margin-bottom: 0;">
+            <h3 style="font-size: 13px; color: var(--text-gray); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Products</h3>
+            <p style="font-size: 28px; font-weight: 700; color: var(--text-dark);">{{ stats.total_items|default:"0" }}</p>
+        </div>
+        <div class="invoice-form-card" style="margin-bottom: 0;">
+            <h3 style="font-size: 13px; color: var(--text-gray); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Stock</h3>
+            <p style="font-size: 28px; font-weight: 700; color: var(--text-dark);">{{ stats.stock_health|default:"0" }}%</p>
+        </div>
+        <div class="invoice-form-card" style="margin-bottom: 0;">
+            <h3 style="font-size: 13px; color: var(--text-gray); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Low Stock</h3>
+            <p style="font-size: 28px; font-weight: 700; color: var(--text-dark);">{{ stats.low_stock|default:"0" }}</p>
+        </div>
+        <div class="invoice-form-card" style="margin-bottom: 0;">
+            <h3 style="font-size: 13px; color: var(--text-gray); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Out of Stock</h3>
+            <p style="font-size: 28px; font-weight: 700; color: var(--text-dark);">{{ stats.out_of_stock|default:"0" }}</p>
+        </div>
+    </div>
+</section>
+
+<!-- Big Sales & Profit Stats Grid -->
+<section style="margin-bottom: 24px;">
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+        <div class="invoice-form-card" style="margin-bottom: 0; padding: 20px;">
+            <h3 style="font-size: 14px; color: var(--text-gray); margin-bottom: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Today's Sales</h3>
+            <p style="font-size: 32px; font-weight: 700; color: var(--text-dark);">₹48,650</p>
+        </div>
+        <div class="invoice-form-card" style="margin-bottom: 0; padding: 20px;">
+            <h3 style="font-size: 14px; color: var(--text-gray); margin-bottom: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Today's Profit</h3>
+            <p style="font-size: 32px; font-weight: 700; color: var(--text-dark);">₹8,420</p>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Sales Table -->
+<div class="items-table-container">
+    <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-color); background: #F8FAFC;">
+        <h2 style="font-size: 15px; font-weight: 600; color: var(--text-dark);">Recent Sales</h2>
+    </div>
+    <div class="items-table-scroll">
+        <table class="items-table" style="min-width: 100%;">
+            <thead style="background: var(--bg-color);">
+                <tr>
+                    <th style="color: var(--text-medium); font-weight: 600; border-bottom: 1px solid var(--border-color); background: #F1F5F9; padding: 12px 16px;">Invoice</th>
+                    <th style="color: var(--text-medium); font-weight: 600; border-bottom: 1px solid var(--border-color); background: #F1F5F9; padding: 12px 16px;">Customer</th>
+                    <th style="color: var(--text-medium); font-weight: 600; border-bottom: 1px solid var(--border-color); background: #F1F5F9; padding: 12px 16px;">Payment</th>
+                    <th style="color: var(--text-medium); font-weight: 600; border-bottom: 1px solid var(--border-color); background: #F1F5F9; padding: 12px 16px;">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Placeholder rows matching the request -->
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 12px 16px; font-weight: 500; color: var(--primary-color);">INV-00125</td>
+                    <td style="padding: 12px 16px; color: var(--text-dark);">Walk-in</td>
+                    <td style="padding: 12px 16px;"><span style="display:inline-block; padding:3px 8px; border-radius:4px; background:#ECFDF5; color:#059669; font-size:12px; font-weight:600;">Cash</span></td>
+                    <td style="padding: 12px 16px; font-weight: 600; color: var(--text-dark);">₹608.37</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 12px 16px; font-weight: 500; color: var(--primary-color);">INV-00124</td>
+                    <td style="padding: 12px 16px; color: var(--text-dark);">Rahul</td>
+                    <td style="padding: 12px 16px;"><span style="display:inline-block; padding:3px 8px; border-radius:4px; background:#EEF2FF; color:#4F46E5; font-size:12px; font-weight:600;">UPI</span></td>
+                    <td style="padding: 12px 16px; font-weight: 600; color: var(--text-dark);">₹1,250</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 12px 16px; font-weight: 500; color: var(--primary-color);">INV-00123</td>
+                    <td style="padding: 12px 16px; color: var(--text-dark);">Anil</td>
+                    <td style="padding: 12px 16px;"><span style="display:inline-block; padding:3px 8px; border-radius:4px; background:#FEF3C7; color:#D97706; font-size:12px; font-weight:600;">Card</span></td>
+                    <td style="padding: 12px 16px; font-weight: 600; color: var(--text-dark);">₹2,480</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

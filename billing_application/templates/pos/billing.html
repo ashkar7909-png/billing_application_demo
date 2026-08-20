@@ -1,0 +1,416 @@
+{% extends 'base.html' %}
+
+{% block title %}New Invoice{% endblock %}
+
+{% block content %}
+<div class="pos-header">
+    <div class="pos-title">
+        <h1>New Invoice</h1>
+        <p>Create a new sales invoice</p>
+    </div>
+    <div class="pos-actions-top">
+        <button class="btn btn-outline">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+            Scan Barcode
+        </button>
+        <button class="btn btn-outline">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Hold Invoice
+        </button>
+        <button class="btn btn-outline">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+            More Actions
+        </button>
+    </div>
+</div>
+
+<!-- Invoice Form -->
+<div class="invoice-form-card">
+    <div class="form-row">
+        <div class="input-group">
+            <label>Invoice No.</label>
+            <input type="text" class="input-field" value="INV-000125" readonly>
+        </div>
+        <div class="input-group">
+            <label>Date</label>
+            <div class="input-icon-wrapper">
+                <input type="text" class="input-field" id="inv-date" readonly>
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+        </div>
+        <div class="input-group">
+            <label>Time</label>
+            <div class="input-icon-wrapper">
+                <input type="text" class="input-field" id="inv-time" readonly>
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+        </div>
+        <div class="input-group">
+            <label>Customer</label>
+            <div class="input-with-btn">
+                <select class="input-field">
+                    <option>Walk-in Customer</option>
+                    <option>John Doe</option>
+                    <option>Jane Smith</option>
+                </select>
+                <button class="icon-btn-small">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+            </div>
+        </div>
+        <div class="input-group">
+            <label>Mobile No.</label>
+            <input type="text" class="input-field" placeholder="Enter mobile number">
+        </div>
+    </div>
+
+    <div class="form-row" style="margin-top: 10px;">
+        <div class="input-group">
+            <label>Payment Mode</label>
+            <select class="input-field" style="color: #10B981; font-weight: 600;">
+                <option value="cash">Cash</option>
+                <option value="card">Card</option>
+                <option value="upi">UPI</option>
+                <option value="credit">Credit</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>Bill Type</label>
+            <select class="input-field">
+                <option>Regular Sales</option>
+                <option>Credit Sales</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>Place of Supply</label>
+            <select class="input-field">
+                <option>Kerala - 32</option>
+                <option>Tamil Nadu - 33</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>GSTIN / UIN</label>
+            <input type="text" class="input-field" placeholder="Enter GSTIN">
+        </div>
+        <div class="input-group">
+            <label>Tax Type</label>
+            <select class="input-field">
+                <option>GST (Regular)</option>
+                <option>GST (Composition)</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- Items Table -->
+<div class="items-table-container">
+    <div class="items-table-scroll">
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th style="width:36px; text-align:center;">#</th>
+                    <th style="width:90px">Item Code</th>
+                    <th style="min-width:160px">Item Name</th>
+                    <th style="width:80px">HSN/SAC</th>
+                    <th style="width:80px">Batch No.</th>
+                    <th style="width:68px; text-align:right;">MRP</th>
+                    <th style="width:68px; text-align:right;">Qty</th>
+                    <th style="width:58px; text-align:right;">Free</th>
+                    <th style="width:68px; text-align:right;">Rate</th>
+                    <th style="width:60px; text-align:right;">Disc %</th>
+                    <th style="width:88px; text-align:right;">Taxable Amt</th>
+                    <th style="width:58px; text-align:right;">CGST</th>
+                    <th style="width:58px; text-align:right;">SGST</th>
+                    <th style="width:58px; text-align:right;">IGST</th>
+                    <th style="width:50px; text-align:right;">Cess</th>
+                    <th style="width:88px; text-align:right;">Amount</th>
+                    <th style="width:38px; text-align:center;"></th>
+                </tr>
+            </thead>
+            <tbody id="cart-body">
+                <!-- rows inserted by JS -->
+            </tbody>
+        </table>
+    </div>
+    <div class="table-footer">
+        <a class="btn btn-outline" id="add-item-btn" href="{% url 'add_store_item' %}" style="color: var(--primary-color); text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add Item
+        </a>
+        <span style="color: var(--text-gray); font-size: 12px; margin-left: 10px;">Press F2 / Scan barcode to add item</span>
+        <div style="margin-left: auto; display: flex; gap: 20px; font-weight: 500; font-size: 12.5px;">
+            <span>Total Items: <span id="total-items" style="font-weight: 700; color: var(--text-dark);">0</span></span>
+            <span>Total Qty: <span id="total-qty" style="font-weight: 700; color: var(--text-dark);">0.000</span></span>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom: Summary + Payment -->
+<div class="bottom-section">
+    <!-- Summary Card -->
+    <div class="summary-card">
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab(this)">Summary</div>
+            <div class="tab" onclick="switchTab(this)">Tax Details</div>
+            <div class="tab" onclick="switchTab(this)">Other Charges</div>
+            <div class="tab" onclick="switchTab(this)">Notes</div>
+        </div>
+
+        <div class="summary-grid">
+            <div class="input-group">
+                <label>Gross Amount</label>
+                <input type="text" class="input-field summary-val" id="gross-amount" readonly>
+            </div>
+            <div class="input-group">
+                <label>Discount Amount</label>
+                <input type="text" class="input-field summary-val" id="discount-amount" value="14.00" oninput="calculateTotals()">
+            </div>
+            <div class="input-group">
+                <label>Other Charges</label>
+                <input type="text" class="input-field summary-val" id="other-charges" value="0.00" oninput="calculateTotals()">
+            </div>
+            <div class="input-group">
+                <label>Round Off (+/-)</label>
+                <input type="text" class="input-field summary-val" id="round-off" value="0.50" oninput="calculateTotals()">
+            </div>
+            <div class="input-group">
+                <label>Total Tax</label>
+                <input type="text" class="input-field summary-val" id="total-tax" readonly>
+            </div>
+        </div>
+
+        <div class="amount-words-row">
+            <div class="input-group" style="flex: 2;">
+                <label>Amount in Words</label>
+                <div class="amount-words-box" id="amount-words">—</div>
+            </div>
+            <div class="input-group" style="flex: 1; align-items: flex-end;">
+                <label style="text-align: right; display: block;">Net Amount</label>
+                <input type="text" class="net-amount-val" id="net-amount" readonly>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Card -->
+    <div class="payment-card">
+        <div class="payment-row">
+            <span class="payment-label">Received Amount</span>
+            <span class="payment-val" id="received-amount">0.00</span>
+        </div>
+        <div class="payment-row">
+            <span class="payment-label">Balance Amount</span>
+            <span class="payment-val" id="balance-amount" style="color: var(--success);">0.00</span>
+        </div>
+
+        <div class="payable-box">
+            <div class="payable-label">Payable Amount (₹)</div>
+            <div class="payable-amount" id="payable-amount">0.00</div>
+        </div>
+
+        <div class="payment-methods-grid">
+            <button class="pay-btn cash" onclick="setPayment('cash')">Cash</button>
+            <button class="pay-btn card" onclick="setPayment('card')">Card</button>
+            <button class="pay-btn upi" onclick="setPayment('upi')">UPI</button>
+            <button class="pay-btn credit" onclick="setPayment('credit')">Credit</button>
+            <button class="pay-btn split" onclick="setPayment('split')">Split</button>
+        </div>
+    </div>
+</div>
+
+<!-- Action Bar -->
+<div class="bottom-action-bar">
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-outline action-btn">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+            Save Draft <span class="shortcut">F5</span>
+        </button>
+        <button class="btn btn-outline action-btn">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            Print Preview <span class="shortcut">F6</span>
+        </button>
+        <button class="btn btn-outline action-btn">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            Print Invoice <span class="shortcut">F7</span>
+        </button>
+        <button class="btn btn-outline action-btn danger">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+            Cancel Invoice <span class="shortcut">F8</span>
+        </button>
+    </div>
+    <button class="btn btn-primary" style="padding: 8px 20px; font-size: 13px; font-weight: 700; gap: 8px;" onclick="saveComplete()">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        Save &amp; Complete (F12)
+    </button>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // ─── Cart Data ───────────────────────────────────────────────────────────
+    let cart = [
+        { code: 'P1001', name: 'Premium Basmati Rice 1kg', hsn: '100630',   batch: 'B12345', mrp: 120.00, qty: 2.000, free: 0.000, rate: 110.00, disc: 5.00,  cgst: 9,    sgst: 9,    igst: 0, cess: 0 },
+        { code: 'P1005', name: 'Sunflower Oil 1Ltr',       hsn: '15121990', batch: 'B98765', mrp: 160.00, qty: 1.000, free: 0.000, rate: 150.00, disc: 0.00,  cgst: 6.75, sgst: 6.75, igst: 0, cess: 0 },
+        { code: 'P1010', name: 'Wheat Flour 5kg',           hsn: '11010010', batch: 'B54321', mrp: 220.00, qty: 1.000, free: 0.000, rate: 210.00, disc: 2.38,  cgst: 0,    sgst: 0,    igst: 0, cess: 0 },
+    ];
+
+    let selectedPayment = 'cash';
+
+    // ─── Helpers ─────────────────────────────────────────────────────────────
+    function numWords(n) {
+        const ones = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten',
+                      'Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+        const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+        if (n === 0) return 'Zero';
+        function convert(num) {
+            if (num < 20) return ones[num];
+            if (num < 100) return tens[Math.floor(num/10)] + (num%10 ? ' ' + ones[num%10] : '');
+            if (num < 1000) return ones[Math.floor(num/100)] + ' Hundred' + (num%100 ? ' ' + convert(num%100) : '');
+            if (num < 100000) return convert(Math.floor(num/1000)) + ' Thousand' + (num%1000 ? ' ' + convert(num%1000) : '');
+            if (num < 10000000) return convert(Math.floor(num/100000)) + ' Lakh' + (num%100000 ? ' ' + convert(num%100000) : '');
+            return convert(Math.floor(num/10000000)) + ' Crore' + (num%10000000 ? ' ' + convert(num%10000000) : '');
+        }
+        const rupees = Math.floor(n);
+        const paise  = Math.round((n - rupees) * 100);
+        let result = convert(rupees) + ' Rupees';
+        if (paise > 0) result += ' and ' + convert(paise) + ' Paise';
+        return result + ' Only';
+    }
+
+    // ─── Render Table ────────────────────────────────────────────────────────
+    function renderCart() {
+        const tbody = document.getElementById('cart-body');
+        tbody.innerHTML = '';
+
+        let grossAmount = 0;
+        let totalTax    = 0;
+        let totalQty    = 0;
+
+        cart.forEach((item, index) => {
+            const base       = item.qty * item.rate;
+            const discAmt    = base * (item.disc / 100);
+            const taxable    = base - discAmt;
+            const cgstAmt    = taxable * (item.cgst / 100);
+            const sgstAmt    = taxable * (item.sgst / 100);
+            const igstAmt    = taxable * (item.igst / 100);
+            const rowTotal   = taxable + cgstAmt + sgstAmt + igstAmt + item.cess;
+
+            grossAmount += taxable;
+            totalTax    += (cgstAmt + sgstAmt + igstAmt + item.cess);
+            totalQty    += item.qty;
+
+            const fmt = v => v > 0 ? v.toFixed(2) : '0.00';
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td style="text-align:center; color: var(--text-gray);">${index + 1}</td>
+                <td>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                        <span style="font-weight:500;">${item.code}</span>
+                        <svg viewBox="0 0 24 24" width="12" height="12" stroke="#CBD5E1" stroke-width="2" fill="none" style="flex-shrink:0;cursor:pointer"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </div>
+                </td>
+                <td style="font-weight:500; color:#334155;">${item.name}</td>
+                <td style="color:var(--text-medium);">${item.hsn}</td>
+                <td style="color:var(--text-medium);">${item.batch}</td>
+                <td style="text-align:right;">${item.mrp.toFixed(2)}</td>
+                <td style="text-align:right;">${item.qty.toFixed(3)}</td>
+                <td style="text-align:right; color:var(--text-gray);">${item.free.toFixed(3)}</td>
+                <td style="text-align:right;">${item.rate.toFixed(2)}</td>
+                <td style="text-align:right;">${item.disc.toFixed(2)}</td>
+                <td style="text-align:right; font-weight:500;">${taxable.toFixed(2)}</td>
+                <td style="text-align:right; color:var(--text-medium);">${cgstAmt.toFixed(2)}</td>
+                <td style="text-align:right; color:var(--text-medium);">${sgstAmt.toFixed(2)}</td>
+                <td style="text-align:right; color:var(--text-gray);">${igstAmt.toFixed(2)}</td>
+                <td style="text-align:right; color:var(--text-gray);">${item.cess.toFixed(2)}</td>
+                <td style="text-align:right; font-weight:600; color:var(--text-dark);">${rowTotal.toFixed(2)}</td>
+                <td style="text-align:center;">
+                    <button class="delete-btn" onclick="removeItem(${index})">
+                        <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        document.getElementById('total-items').textContent = cart.length;
+        document.getElementById('total-qty').textContent   = totalQty.toFixed(3);
+
+        // Update summary fields
+        document.getElementById('gross-amount').value = grossAmount.toFixed(2);
+        document.getElementById('total-tax').value    = totalTax.toFixed(2);
+
+        calculateTotals(grossAmount, totalTax);
+    }
+
+    // ─── Calculate Totals ────────────────────────────────────────────────────
+    function calculateTotals(grossOverride, taxOverride) {
+        const gross    = grossOverride  !== undefined ? grossOverride  : parseFloat(document.getElementById('gross-amount').value) || 0;
+        const tax      = taxOverride    !== undefined ? taxOverride    : parseFloat(document.getElementById('total-tax').value)    || 0;
+        const disc     = parseFloat(document.getElementById('discount-amount').value) || 0;
+        const other    = parseFloat(document.getElementById('other-charges').value)   || 0;
+        const roundOff = parseFloat(document.getElementById('round-off').value)       || 0;
+
+        const net = gross - disc + other + roundOff + tax;
+
+        document.getElementById('net-amount').value           = '₹' + net.toFixed(2);
+        document.getElementById('payable-amount').textContent = net.toFixed(2);
+        document.getElementById('amount-words').textContent   = numWords(Math.max(0, net));
+    }
+
+    // ─── Cart Operations ──────────────────────────────────────────────────────
+    function removeItem(index) {
+        cart.splice(index, 1);
+        renderCart();
+    }
+
+    function addRow() {
+        cart.push({
+            code: 'NEW' + String(cart.length + 1).padStart(3, '0'),
+            name: 'New Item', hsn: '', batch: '',
+            mrp: 0, qty: 1, free: 0, rate: 0, disc: 0,
+            cgst: 9, sgst: 9, igst: 0, cess: 0
+        });
+        renderCart();
+    }
+
+    // ─── Payment Method ───────────────────────────────────────────────────────
+    function setPayment(method) {
+        selectedPayment = method;
+        document.querySelectorAll('.pay-btn').forEach(b => b.style.opacity = '0.5');
+        document.querySelector('.pay-btn.' + method).style.opacity = '1';
+
+        const net = parseFloat(document.getElementById('payable-amount').textContent) || 0;
+        document.getElementById('received-amount').textContent = net.toFixed(2);
+        document.getElementById('balance-amount').textContent  = '0.00';
+    }
+
+    // ─── Tab Switching ────────────────────────────────────────────────────────
+    function switchTab(el) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    // ─── Save & Complete ──────────────────────────────────────────────────────
+    function saveComplete() {
+        alert('Invoice saved successfully!');
+    }
+
+    // ─── Keyboard Shortcuts ───────────────────────────────────────────────────
+    document.addEventListener('keydown', e => {
+        if (e.key === 'F12') { e.preventDefault(); saveComplete(); }
+        if (e.key === 'F2')  { e.preventDefault(); document.getElementById('add-item-btn').click(); }
+    });
+
+    // ─── Init ─────────────────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCart();
+
+        // Set live invoice date and time
+        const now = new Date();
+        const dateOpts = { day: '2-digit', month: 'short', year: 'numeric' };
+        document.getElementById('inv-date').value = now.toLocaleDateString('en-GB', dateOpts).replace(/ /g, '-');
+        document.getElementById('inv-time').value = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+    });
+</script>
+{% endblock %}
